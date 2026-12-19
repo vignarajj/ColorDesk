@@ -10,8 +10,11 @@ Pick a color anywhere on your Mac, test it on a light or dark interface, and cop
 
 ### Homebrew tap
 
+Review the [cask](Casks/colordesk-manager.rb) before installing. If Homebrew requires trust, the middle command grants it only to ColorDesk Manager. Skip that line on older Homebrew versions without `brew trust`.
+
 ```zsh
 brew tap vignarajj/colordesk https://github.com/vignarajj/ColorDesk
+brew trust --cask vignarajj/colordesk/colordesk-manager
 brew install --cask vignarajj/colordesk/colordesk-manager
 ```
 
