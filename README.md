@@ -2,15 +2,26 @@
 
 Pick a color anywhere on your Mac, test it on a light or dark interface, and copy it into your project. ColorDesk lives in the menu bar and saves your swatches locally.
 
-**v0.2.5 release candidate** · macOS 13+ · Apple silicon and Intel · [MIT license](LICENSE)
+**[v0.2.5](https://github.com/vignarajj/ColorDesk/releases/tag/v0.2.5)** · macOS 13+ · Apple silicon and Intel · [MIT license](LICENSE)
 
 [Install](#installation) · [Try it](#try-it-in-two-minutes) · [Privacy](#privacy) · [Developer setup](#development-and-tests) · [User guide](docs/GUIDE.md)
 
 ## Installation
 
+### Homebrew tap
+
+```zsh
+brew tap vignarajj/colordesk https://github.com/vignarajj/ColorDesk
+brew install --cask vignarajj/colordesk/colordesk-manager
+```
+
+The distribution build is unsigned and unnotarized. macOS may block the first launch. Review [Apple’s guidance](https://support.apple.com/en-us/102445) and verify the download before opening it. Stop if macOS reports damage or malware.
+
+Quit ColorDesk before upgrading. A regular Homebrew uninstall keeps your data. **Using `--zap` deletes local data and backups.**
+
 ### Build from source
 
-Until the public Homebrew release is available, build from a checkout of this repository. Install the [development prerequisites](#development-and-tests) first.
+Install the [development prerequisites](#development-and-tests) first.
 
 ```zsh
 git clone https://github.com/vignarajj/ColorDesk.git
@@ -21,19 +32,6 @@ open "src-tauri/target/release/bundle/macos/ColorDesk Manager.app"
 ```
 
 Look for the icon in the **menu bar**. ColorDesk has no Dock icon. Press **⌘⇧C** to open or hide the panel. Pin it to keep it visible while switching apps. Right-click the menu bar icon to quit.
-
-### Homebrew tap
-
-**Pending public release.** These commands will work once the release asset and matching cask generated from the [template](scripts/colordesk-manager.rb.in) are available publicly.
-
-```zsh
-brew tap vignarajj/colordesk https://github.com/vignarajj/ColorDesk
-brew install --cask vignarajj/colordesk/colordesk-manager
-```
-
-The distribution build is unsigned and unnotarized. macOS may block the first launch. Review [Apple’s guidance](https://support.apple.com/en-us/102445) and verify the download before opening it. Stop if macOS reports damage or malware.
-
-Quit ColorDesk before upgrading. A regular Homebrew uninstall keeps your data. **Using `--zap` deletes local data and backups.**
 
 ## Try it in two minutes
 
