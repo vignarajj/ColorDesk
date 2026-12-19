@@ -1,0 +1,8 @@
+# Apple silicon needs no special linker flag: the app builds and all tests link without -ld_classic on
+# Xcode 27.2 (ld 27106.1), and CI builds it on the pinned macOS runner.
+#
+# Intel still passes -ld_classic, because removing it there has not been tested (the Intel Rust target
+# was not installed when this was checked). Remove it once the universal build, started by hand from the
+# Actions tab, succeeds without it.
+[target.x86_64-apple-darwin]
+rustflags = ["-C", "link-arg=-Wl,-ld_classic"]

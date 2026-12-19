@@ -1,0 +1,8 @@
+allowBuilds:
+  esbuild: true
+
+# Advisories that were looked at and are being tracked instead of fixed. Each line says why and
+# which issue in REMEDIATION_PLAN.md removes it; any advisory not listed here fails CI.
+auditConfig:
+  ignoreGhsas:
+    - GHSA-fc5q-39xc-vjpf # CBA-029: picomatch ReDoS, dev-only build tooling, no patched release exists yet

@@ -1,0 +1,5 @@
+# The Rust toolchain CI and every developer build with. Change it deliberately, in its own commit.
+[toolchain]
+channel = "1.96.0"
+profile = "minimal"
+components = ["clippy", "rustfmt"]

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ColorDesk Manager • A color toolkit for your Mac</title>
+<meta name="description" content="Pick colors anywhere on your Mac, check text contrast and export palettes to CSS, Tailwind, SwiftUI, Flutter or design tokens.">
+<style>
+*{box-sizing:border-box}
+body{background:#fff9ef;color:#191a20;margin:0 auto;max-width:1440px;padding:0 6%;font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif}
+header,footer,.brand,.palette{display:flex;align-items:center;justify-content:space-between}
+header{padding:34px 0}a{color:inherit;text-underline-offset:4px}header a{font-weight:600;text-decoration:none}
+.brand{font-size:clamp(16px,2vw,25px);letter-spacing:-.04em;gap:12px}
+.logo{position:relative;width:56px;height:38px;display:inline-block}
+.logo i{position:absolute;border-radius:7px;width:32px;height:32px;background:#008b81;transform:rotate(-22deg)}
+.logo i+i{background:#ff802b;left:12px;top:3px;transform:rotate(-8deg)}
+.logo i:last-child{background:#c5aaff;left:23px;top:6px;transform:rotate(17deg)}
+main{display:grid;grid-template-columns:52% 48%;align-items:center;min-height:65vh;padding:38px 0 60px}
+h1{font-size:clamp(58px,7.9vw,112px);line-height:.94;letter-spacing:-.082em;margin:0 0 28px;font-weight:750}
+p{line-height:1.5;font-size:clamp(17px,1.55vw,23px);max-width:24em;margin:0 0 26px;color:#383a42}
+button{font:inherit;color:inherit;cursor:pointer;border:0}button:focus-visible,a:focus-visible{outline:3px solid #1558a3;outline-offset:4px}
+.cta{display:inline-block;padding:17px 27px;border-radius:40px;background:#20212a;color:white;font-weight:600;text-decoration:none}
+small{display:block;margin-top:13px;color:#605d5b;line-height:1.6}
+figure{margin:0 auto;position:relative;isolation:isolate;width:58%;max-width:363px}
+figure i{position:absolute;inset:21% 8% 1%;background:#008e83;transform:translateX(-34%) rotate(-31deg);border-radius:8%;z-index:-2;box-shadow:0 12px 22px #24120d24}
+figure i+i{background:#ff802b;transform:translate(-17%,-6%) rotate(-16deg);z-index:-1}
+figure i:last-of-type{background:#c7acff;transform:translateX(37%) rotate(25deg)}
+img{display:block;width:100%;border-radius:5%;box-shadow:0 18px 40px #28193145}
+.palette{display:grid;grid-template-columns:repeat(8,1fr);gap:9px}
+.palette button{padding:24px 0;background:var(--tone);font:600 clamp(12px,1.15vw,16px) ui-monospace,monospace;border-radius:13px}
+.palette button:hover{outline:2px solid currentColor;outline-offset:2px}
+#feedback{display:block;min-height:48px;text-align:center;padding:14px;font-size:14px;color:#575152}
+footer{padding:24px 0 40px;border-top:1px solid #dfd8ce;gap:22px;flex-wrap:wrap;font-size:14px}
+details{max-width:630px}summary{cursor:pointer;font-weight:600}details p{font-size:15px;max-width:100%;margin:12px 0}
+@media(max-width:800px){main{grid-template-columns:1fr;gap:44px;padding:20px 0 42px}header{font-size:13px;padding:24px 0 26px}h1{font-size:clamp(54px,13vw,85px)}figure{width:50%;max-width:275px}.palette{grid-template-columns:repeat(4,1fr)}.palette button{padding:17px 0}.logo{width:45px;transform:scale(.8);transform-origin:left}.brand{gap:6px}body{padding:0 5%}}
+</style>
+</head>
+<body>
+<header><strong class="brand"><span class="logo" aria-hidden="true"><i></i><i></i><i></i></span>ColorDesk Manager</strong>
+<a href="https://github.com/vignarajj/ColorDesk">GitHub ↗</a></header>
+<main>
+<section>
+<h1>From pixel<br>to palette.</h1>
+<p>Pick a color anywhere on your Mac. Build a gradient, check text contrast and copy the colors into your code, all from the menu bar.</p>
+<a class="cta" href="#preview">Explore the palette ↓</a>
+<small>Free · MIT licensed · macOS 13 or later<br>Homebrew release in preparation</small>
+</section>
+<figure><i></i><i></i><i></i><img src="images/picker.jpg" width="820" alt="ColorDesk’s picker, color wheel and gradient controls"></figure>
+</main>
+<section id="preview" aria-label="Sample colors">
+<div class="palette">
+<button style="--tone:#00695F;color:white">#00695F</button>
+<button style="--tone:#2EC4B6">#2EC4B6</button>
+<button style="--tone:#A7F3D0">#A7F3D0</button>
+<button style="--tone:#FDE68A">#FDE68A</button>
+<button style="--tone:#FF802B">#FF802B</button>
+<button style="--tone:#FDBA74">#FDBA74</button>
+<button style="--tone:#C4B5FD">#C4B5FD</button>
+<button style="--tone:#6436C9;color:white">#6436C9</button>
+</div>
+<output id="feedback" aria-live="polite">Choose any swatch to copy its hex code.</output>
+</section>
+<footer>
+<details><summary>What can I export?</summary><p>Copy CSS variables, Tailwind v4, SwiftUI, Flutter or W3C design tokens. Save the first five colors as a PNG preview.</p></details>
+<details><summary>Do I need AI?</summary><p>No. The picker, gradient builder and contrast check work offline. You can optionally use Ollama to assign colors to design roles. Extracting a website contacts that site. Your configured Ollama host receives the extraction input and page text.</p></details>
+<details><summary>Installing on macOS</summary><p>The planned Homebrew build is unsigned and unnotarized. macOS may block first launch. Review <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a> before you open a download.</p></details>
+</footer>
+<script>
+const feedback = document.querySelector("output");
+for (const button of document.querySelectorAll(".palette button")) {
+  const color = button.textContent;
+  button.setAttribute("aria-label", "Copy " + color);
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(color);
+      feedback.textContent = color + " copied";
+    } catch {
+      feedback.textContent = "Copy this value manually — " + color;
+    }
+  };
+}
+</script>
+</body>
+</html>

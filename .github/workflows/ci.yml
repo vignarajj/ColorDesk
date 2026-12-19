@@ -1,0 +1,107 @@
+# Continuous integration. This workflow does no checking of its own: it prepares the machine and
+# runs scripts/ci.sh, the single definition of "the build is good". To reproduce a CI failure, run
+# the same script on your Mac.
+#
+# Every action is pinned to a full commit, and the runner is a fixed macOS version, so a new action
+# release or a new runner image cannot change what runs without a commit here.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: "0"
+
+jobs:
+  checks:
+    name: Checks
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "26"
+
+      # The pnpm version comes from "packageManager" in package.json, so there is one place to change it.
+      - name: Install pnpm
+        run: npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
+
+      # rust-toolchain.toml pins the Rust version; rustup installs it on first use.
+      - name: Show toolchains
+        run: |
+          node --version
+          pnpm --version
+          rustup show
+
+      - name: Cache Rust build
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            src-tauri/target
+          key: rust-${{ runner.os }}-${{ hashFiles('src-tauri/Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: |
+            rust-${{ runner.os }}-
+
+      - name: Cache cargo-audit
+        id: cache-audit
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: ~/.cargo/bin/cargo-audit
+          key: cargo-audit-0.23.0-${{ runner.os }}-${{ hashFiles('rust-toolchain.toml') }}
+
+      - name: Install cargo-audit
+        if: steps.cache-audit.outputs.cache-hit != 'true'
+        run: cargo install cargo-audit --version 0.23.0 --locked
+
+      - name: Run every check
+        run: scripts/ci.sh
+
+  # The universal (Apple silicon and Intel) app is slow to build and unsigned, so it only runs when
+  # someone asks for it from the Actions tab. Publishing a release is a separate, deliberate step.
+  universal-build:
+    name: Universal build
+    if: github.event_name == 'workflow_dispatch'
+    needs: checks
+    runs-on: macos-15
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: "26"
+
+      - name: Install pnpm
+        run: npm install -g "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")"
+
+      - name: Add both Mac targets
+        run: rustup target add aarch64-apple-darwin x86_64-apple-darwin
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build
+        run: scripts/package.sh
+
+      - name: Keep the disk image
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ColorDesk-Manager-universal-unsigned
+          path: release/v*/
+          if-no-files-found: error
+          retention-days: 7

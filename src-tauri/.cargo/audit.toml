@@ -1,0 +1,3 @@
+# ADR-0008 supersedes docs/adr/0004. No Rust advisories are suppressed.
+[advisories]
+ignore = []
