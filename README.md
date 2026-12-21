@@ -4,7 +4,7 @@ Pick a color anywhere on your Mac, preview it on buttons and cards, then copy th
 
 **[v0.2.5](https://github.com/vignarajj/ColorDesk/releases/tag/v0.2.5)** · macOS 13+ · Apple silicon and Intel · [MIT license](LICENSE)
 
-[Website](https://vignarajj.github.io/ColorDesk/) · [Install](#installation) · [Screenshots](#screenshots) · [Try it](#try-it-in-two-minutes) · [Privacy](#privacy) · [Developer setup](#development-and-tests) · [User guide](docs/GUIDE.md)
+[Website](https://vignaraj.dev/ColorDesk/) · [Install](#installation) · [Screenshots](#screenshots) · [Try it](#try-it-in-two-minutes) · [Privacy](#privacy) · [Developer setup](#development-and-tests) · [User guide](docs/GUIDE.md)
 
 | Pick a color and build a gradient | Preview the palette in dark mode |
 | --- | --- |
