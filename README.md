@@ -1,14 +1,20 @@
 # ColorDesk Manager
 
-Pick a color anywhere on your Mac, test it on a light or dark interface, and copy it into your project. ColorDesk lives in the menu bar and saves your swatches locally.
+Pick a color anywhere on your Mac, preview it on buttons and cards, then copy the palette into CSS, Tailwind, SwiftUI or Flutter. ColorDesk lives in the menu bar and keeps your swatches on your Mac.
 
 **[v0.2.5](https://github.com/vignarajj/ColorDesk/releases/tag/v0.2.5)** · macOS 13+ · Apple silicon and Intel · [MIT license](LICENSE)
 
-[Install](#installation) · [Try it](#try-it-in-two-minutes) · [Privacy](#privacy) · [Developer setup](#development-and-tests) · [User guide](docs/GUIDE.md)
+[Install](#installation) · [Screenshots](#screenshots) · [Try it](#try-it-in-two-minutes) · [Privacy](#privacy) · [Developer setup](#development-and-tests) · [User guide](docs/GUIDE.md)
+
+| Pick a color and build a gradient | Preview the palette in dark mode |
+| --- | --- |
+| [![Picker with a three-stop teal gradient and copy controls](docs/images/picker.jpg)](docs/images/picker.jpg) | [![Dark Sandbox with buttons and status labels](docs/images/sandbox-dark.png)](docs/images/sandbox-dark.png) |
 
 ## Installation
 
 ### Homebrew tap
+
+Install from the project’s custom tap. If you already installed the DMG, quit ColorDesk first. If Homebrew reports an existing app, move the app bundle out of Applications before retrying. Keep your data and backups.
 
 Review the [cask](Casks/colordesk-manager.rb) before installing. If Homebrew requires trust, the middle command grants it only to ColorDesk Manager. Skip that line on older Homebrew versions without `brew trust`.
 
@@ -22,19 +28,31 @@ The distribution build is unsigned and unnotarized. macOS may block the first la
 
 Quit ColorDesk before upgrading. A regular Homebrew uninstall keeps your data. **Using `--zap` deletes local data and backups.**
 
-### Build from source
+### Download the DMG
 
-Install the [development prerequisites](#development-and-tests) first.
+Open the [v0.2.5 release](https://github.com/vignarajj/ColorDesk/releases/tag/v0.2.5) and download the universal DMG and `SHA256SUMS` into the same folder. Run `shasum -a 256 -c SHA256SUMS` in that folder. If the DMG reports `OK`, open it and drag ColorDesk Manager into Applications.
 
-```zsh
-git clone https://github.com/vignarajj/ColorDesk.git
-cd ColorDesk
-pnpm install --frozen-lockfile
-pnpm tauri build --bundles app
-open "src-tauri/target/release/bundle/macos/ColorDesk Manager.app"
-```
+### First launch
+
+Open **ColorDesk Manager** from Applications or run `open -a "ColorDesk Manager"`.
 
 Look for the icon in the **menu bar**. ColorDesk has no Dock icon. Press **⌘⇧C** to open or hide the panel. Pin it to keep it visible while switching apps. Right-click the menu bar icon to quit.
+
+If the shortcut is already in use, click the menu bar icon instead. The **×** button hides the panel. Use **Keep in front** to drag the panel beside your editor.
+
+<details>
+<summary>Check, upgrade or uninstall a Homebrew installation</summary>
+
+Run the first command to check the installed version. Quit ColorDesk before upgrading.
+
+```zsh
+brew list --cask --versions colordesk-manager
+brew upgrade --cask vignarajj/colordesk/colordesk-manager
+```
+
+To remove the app and keep your saved data, run `brew uninstall --cask vignarajj/colordesk/colordesk-manager`.
+
+</details>
 
 ## Try it in two minutes
 
@@ -59,15 +77,47 @@ Look for the icon in the **menu bar**. ColorDesk has no Dock icon. Press **⌘�
 
 **PNG Card** saves a preview of the first five matching colors to `colordesk-palette.png` in Downloads. ColorDesk adds a number if the filename is already taken.
 
-### Screenshots
+## Screenshots
 
-These examples show v0.2.0. The current Sandbox displays a WCAG contrast ratio.
+Select any image to enlarge it. The Picker, AI Extract and Swatches examples are from v0.2.0. The Sandbox and Settings views show the v0.2.5 interface.
 
-| Picker | AI Extract | Sandbox |
+### From CSS to reusable swatches
+
+| AI Extract | Swatches |
+| --- | --- |
+| [![Pasted CSS mapped to Surface, Card, Primary and Accent](docs/images/ai-extract.jpg)](docs/images/ai-extract.jpg) | [![Saved colors with search and five export formats](docs/images/swatches-export.jpg)](docs/images/swatches-export.jpg) |
+| Check the source badge. **Template** saves the result and its rationale. **Export** adds colors to Swatches. | Search by name, HEX or source app. **Copy matches** includes results across all pages. |
+
+### Preview a theme and check readability
+
+| Light theme | Text contrast |
+| --- | --- |
+| [![Light Sandbox with color roles, buttons and a sample card](docs/images/sandbox-light.png)](docs/images/sandbox-light.png) | [![Text on a white card passes the contrast check at 17.85 to 1](docs/images/contrast-check.png)](docs/images/contrast-check.png) |
+| Light and Dark share Primary, Secondary and Accent. Adjust Surface, Card and Text separately for each mode. | Scroll down to check Text against Card. The example passes at **17.85:1**. Other elements need separate checks. |
+
+**Generate Dark Twin** replaces any edits to the dark theme. Save your theme first if you want to keep those changes.
+
+### Choose an export format
+
+| Destination | Select in Swatches | Output |
 | --- | --- | --- |
-| ![Picker and gradient stops](docs/images/picker.jpg) | ![Extracted palette with its source](docs/images/ai-extract.jpg) | ![Light and dark palette controls](docs/images/sandbox.jpg) |
+| Web | CSS Variables | CSS custom properties |
+| Tailwind CSS v4 | Tailwind v4 | An `@theme` block |
+| iOS or macOS | SwiftUI | A Swift `Color` extension |
+| Flutter | Flutter | Dart `Color` constants |
+| Design tools | W3C JSON | Design tokens in JSON |
+| Design review | PNG Card | A palette image in Downloads |
+
+To bring colors back in, choose **Swatches → Import** and paste CSS variables, Tailwind v4 tokens, W3C JSON or a list of HEX colors. Existing colors are skipped. Importing HEX with alpha drops the alpha channel.
 
 ## Local Ollama Setup
+
+<details>
+<summary>View connection, model and web search settings</summary>
+
+<img src="docs/images/settings.png" width="420" alt="Settings with the local Ollama address, model selector and Offline-Only Mode">
+
+</details>
 
 Ollama is optional. With Ollama running, pull a model in Terminal.
 
@@ -75,7 +125,7 @@ Ollama is optional. With Ollama running, pull a model in Terminal.
 ollama pull qwen2.5:7b
 ```
 
-In **Settings**, connect to `http://localhost:11434` and select the model. When Ollama is unavailable, extraction can use fixed rules if it finds at least two distinct colors. Check the result badge before relying on a palette. A model can answer from memory.
+In **Settings**, connect to `http://localhost:11434`, click **Reconnect** and select the model. When Ollama is unavailable, extraction can use fixed rules if it finds at least two distinct colors. Check the result badge before relying on a palette. A model can answer from memory.
 
 ## Privacy
 
@@ -93,12 +143,28 @@ ColorDesk uses the native macOS color sampler and registers a global shortcut. T
 
 ## Development and tests
 
+The release script generates the [published Homebrew cask](Casks/colordesk-manager.rb) from the [cask template](scripts/colordesk-manager.rb.in) and the packaged DMG checksum.
+
 Use macOS with Xcode Command Line Tools, Node.js 26, pnpm 11.5.2 and Rust 1.96.0. The app uses Tauri 2, React 19, Tailwind CSS 4 and SQLite.
 
 ```zsh
 pnpm install --frozen-lockfile
 pnpm tauri dev
 ```
+
+### Build from source
+
+Install the [development prerequisites](#development-and-tests) first.
+
+```zsh
+git clone https://github.com/vignarajj/ColorDesk.git
+cd ColorDesk
+pnpm install --frozen-lockfile
+pnpm tauri build --bundles app
+open "src-tauri/target/release/bundle/macos/ColorDesk Manager.app"
+```
+
+### Run tests
 
 Run these checks from the repository root in a separate terminal.
 
