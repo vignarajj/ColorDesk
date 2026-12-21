@@ -1,0 +1,96 @@
+* {box-sizing:border-box}
+:root {--paper:#fff8ef;--ink:#141315;--line:#ded7ce;--teal:#0bb5a7}
+body {margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+a,button {color:inherit;text-underline-offset:4px}
+button {background:none;font:inherit;cursor:pointer;border:0}
+:is(button,a,summary):focus-visible {outline:3px solid #2359ce;outline-offset:3px}
+.wrap {width:min(90%,1220px);margin:auto}
+header,nav,footer,.brand,.actions,.btn,.terminal div {display:flex;align-items:center}
+header,footer,.terminal div {justify-content:space-between}
+header {padding:25px 0}
+.brand,nav a,.btn {text-decoration:none}
+.brand {font-size:clamp(20px,2vw,28px);font-weight:800;letter-spacing:-.024em;gap:.5em}
+.brand img {width:3.1em}
+nav {gap:clamp(20px,3.6vw,56px);font-weight:600}
+nav a:hover,footer a:hover {text-decoration:underline}
+.hero {display:grid;grid-template-columns:51% 49%;align-items:center;padding:clamp(36px,4vw,65px) 0 clamp(55px,7vw,100px)}
+h1,h2,h3 {margin:0;letter-spacing:-.032em;font-weight:800;line-height:1.02}
+h1 {font-size:clamp(64px,8.6vw,117px);line-height:.94;letter-spacing:-.034em;word-spacing:.035em;margin-left:-.045em}
+h1 span {color:var(--teal)}
+.hero p {font-size:clamp(18px,1.75vw,25px);line-height:1.36;max-width:22em;letter-spacing:-.005em;margin:1.15em 0 1.5em}
+.actions {gap:12px;flex-wrap:wrap}
+.btn {background:transparent;border:1.8px solid;border-radius:40px;font-weight:600;gap:.6em;padding:.85em 1.35em;font-size:clamp(14px,1.3vw,18px);line-height:1.2;justify-content:center;transition:transform .2s}
+.btn svg {width:1.28em}
+.primary,.btn:hover,#choices [aria-pressed=true] {background:var(--ink);color:white;border-color:var(--ink)}
+.btn:hover {transform:translateY(-2px)}
+small {display:block;margin-top:16px;color:#554f4b;font-size:clamp(13px,1.1vw,16px)}
+.fan {position:relative;isolation:isolate;display:grid;place-items:center}
+.fan img,#screen {width:59%;height:auto;display:block;border-radius:4%;box-shadow:0 24px 38px -10px #24180d55,0 5px 12px #271d122e}
+.fan::before,.fan::after {content:"";position:absolute;z-index:-1;width:56%;height:86%;border-radius:10%;box-shadow:0 16px 28px #3b24171c}
+.fan::before {background:linear-gradient(130deg,#ff9e46,#fc7128);transform:translate(-28%,-6%) rotate(-16deg)}
+.fan::after {background:linear-gradient(150deg,#26cabb,#009c90);transform:translate(30%,7%) rotate(19deg);z-index:-2}
+.palette {display:grid;grid-template-columns:repeat(6,1fr);border-radius:14px;overflow:hidden;max-width:1600px;margin:auto}
+.palette button {display:flex;justify-content:space-between;align-items:end;padding:clamp(14px,2vw,34px);height:clamp(100px,11vw,180px);background:var(--c);font-size:clamp(14px,1.4vw,21px);font-weight:650}
+.palette button::after {content:"";height:.72em;width:.64em;border:1.6px solid currentColor;border-radius:3px;box-shadow:-.19em -.19em var(--c),-.19em -.19em 0 1.5px currentColor;margin-bottom:.2em}
+.palette button:focus-visible {outline-offset:-5px}
+.palette button:hover {box-shadow:inset 0 -5px #0003}
+#tour,#install {padding-block:clamp(48px,5.5vw,90px)}
+h2 {font-size:clamp(40px,4.6vw,68px)}
+h3 {font-size:clamp(32px,3.3vw,48px)}
+p {margin:.75em 0 1.4em}
+kbd {padding:2px 5px;background:#fff;border:1px solid var(--line);border-radius:5px}
+#choices {display:flex;gap:8px;flex-wrap:wrap}
+#choices button {flex:auto;padding:12px;border:1px solid var(--line);border-radius:32px;font-weight:550;display:flex;align-items:center;gap:.6em;justify-content:center}
+#choices button:hover {border-color:var(--ink)}
+#choices svg {width:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round}
+.demo {display:grid;grid-template-columns:45% 1fr;align-items:center;gap:5%;margin-top:48px}
+#screen {width:min(100%,330px);margin:auto;aspect-ratio:420/580;object-fit:cover;object-position:top}
+.demo div {max-width:28em;font-size:clamp(17px,1.5vw,21px)}
+ul {padding:0;list-style:none;margin-bottom:1.5em}
+li {margin:.6em 0;display:flex;gap:.7em}
+li::before {content:"✓";color:#007d70;font-weight:bold}
+#install,footer,details {border-top:1px solid var(--line)}
+#install p {max-width:54em}
+.terminal {color:white;background:#1e1d21;border-radius:18px;padding:20px 26px;margin:26px 0}
+#copy {border-radius:20px;color:var(--ink);background:#a7f3d0;padding:8px 15px;font-weight:600;font-size:15px}
+pre {white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.8;font-size:clamp(13px,1.35vw,17px)}
+summary {font-weight:600;cursor:pointer;padding:18px 0}
+footer {padding:25px 0;gap:22px;flex-wrap:wrap;font-size:15px}
+footer .brand {font-size:18px;margin-right:auto}
+output:not(:empty) {position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 20px;border-radius:20px;color:white;background:#141315;width:max-content;max-width:90%;box-shadow:0 5px 20px #0003}
+@media(max-width:960px) {
+  .btn {padding:.8em 1em;font-size:13px}
+  .hero {grid-template-columns:55% 45%}
+  .fan img {width:65%}
+  #choices button {font-size:15px}
+}
+@media(max-width:800px) {
+  .hero,.demo {grid-template-columns:100%;gap:44px}
+  .hero {text-align:center;padding-top:32px}
+  h1 {font-size:clamp(50px,15vw,90px)}
+  .hero p {margin:22px auto;text-wrap:balance}
+  .actions {justify-content:center}
+  .fan {width:min(96%,440px);margin:auto}
+  .fan img {width:60%}
+  .palette {grid-template-columns:repeat(3,1fr)}
+  .palette button {height:82px}
+  .demo {margin-top:32px;gap:30px}
+  .demo div {margin:auto;width:100%}
+  #screen {width: min(80%,300px)}
+  .terminal {padding:16px}
+}
+@media(max-width:550px) {
+  header {padding:19px 0}
+  .brand {font-size:17px}
+  .brand img {width:2.25em}
+  nav {gap:14px;font-size:14px}
+  nav a:first-child {display:none}
+  .actions {flex-direction:column;gap:10px}
+  .btn {width:100%;max-width:320px;font-size:16px}
+  .palette button {padding:12px 9px;font-size:13px}
+  #choices button {padding:9px;font-size:14px}
+  #choices button:last-child {flex-basis:100%}
+  footer .brand {width:100%}
+}
+@media(max-width:360px) {header {flex-wrap:wrap;gap:12px} .palette button::after {display:none}}
+@media(prefers-reduced-motion:no-preference) {html {scroll-behavior:smooth}}
