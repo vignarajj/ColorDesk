@@ -1,0 +1,10 @@
+{
+  "name": "ColorDesk Palette Studio",
+  "short_name": "ColorDesk",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf9f6",
+  "theme_color": "#faf9f6",
+  "icons": [{ "src": "mark.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

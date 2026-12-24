@@ -1,4 +1,12 @@
-# ColorDesk Manager
+# ColorDesk
+
+[Open the web studio](https://vignaraj.dev/ColorDesk/) · [Mac app](https://vignaraj.dev/ColorDesk/mac.html)
+
+Drop a screenshot, edit a palette, preview themes, check contrast and export code or Figma DTCG JSON. The studio keeps images in memory and saved palettes in this browser. Shared links contain color names and values. Figma import supports 2–12 opaque sRGB colors without aliases.
+
+After installing dependencies, run `node web/build.mjs` to build the web studio into `docs/`. Serve that directory over localhost to test offline caching. Publish the generated index, worker and matching assets together.
+
+## ColorDesk Manager for macOS
 
 Pick a color anywhere on your Mac, preview it on buttons and cards, then copy the palette into CSS, Tailwind, SwiftUI or Flutter. ColorDesk lives in the menu bar and keeps your swatches on your Mac.
 

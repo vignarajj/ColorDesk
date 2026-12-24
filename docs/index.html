@@ -1,82 +1,21 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ColorDesk Manager — Free color picker and palette tools for Mac</title>
-  <meta name="description" content="Pick colors anywhere on your Mac, build gradients, test contrast and export to CSS, Tailwind, SwiftUI or Flutter. Free and open source for macOS 13+.">
-  <link rel="canonical" href="https://vignaraj.dev/ColorDesk/">
-  <meta property="og:title" content="ColorDesk Manager — From pixel to palette">
-  <meta property="og:description" content="A free, open-source color toolkit for your Mac menu bar.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://vignaraj.dev/ColorDesk/">
-  <meta property="og:image" content="https://vignaraj.dev/ColorDesk/images/picker.jpg">
-  <meta property="og:image:alt" content="The ColorDesk Manager color picker and gradient builder">
-  <meta name="theme-color" content="#fff8ef">
-  <link rel="icon" href="mark.svg">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
-</head>
-<body>
-  <header class="wrap">
-    <a class="brand" href="#"><img src="mark.svg" alt="">ColorDesk Manager</a>
-    <nav aria-label="Main"><a href="#tour">Tour</a><a href="#install">Install</a><a href="https://github.com/vignarajj/ColorDesk">GitHub ↗</a></nav>
-  </header>
-  <main>
-    <section class="hero wrap">
-      <div>
-        <h1>From pixel<br>to palette<span>.</span></h1>
-        <p>Pick colors, build gradients and test contrast on your Mac. Copy the palette into your code from the menu bar.</p>
-        <div class="actions">
-          <a class="btn primary" href="https://github.com/vignarajj/ColorDesk/releases/download/v0.2.5/ColorDesk.Manager_0.2.5_universal.dmg">
-            <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M17 1c.1 2.8-2.3 5.3-5 5.3C11.8 3.7 14.3 1.2 17 1ZM21 8.2c-3.7 2.4-3.4 7.1.7 8.9-.7 2-2.9 6-5.1 6-1.6 0-2.3-1-4.3-1s-2.9 1-4.3 1C5.1 23.1 2 16.9 2 12.9c0-4 2.6-6.5 5.6-6.5 1.9 0 3.2 1.1 4.6 1.1 1.3 0 2.9-1.2 5-1.2 1.6 0 2.9.6 3.8 1.9Z"/></svg>
-            Download for macOS
-          </a>
-          <a class="btn" href="#install"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="2" y="3" width="20" height="18" rx="4"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>Install via Homebrew</a>
-        </div>
-        <small><a href="https://github.com/vignarajj/ColorDesk/releases/tag/v0.2.5">v0.2.5</a> · macOS 13+ · Apple silicon &amp; Intel · <a href="#notice">Unsigned</a></small>
-      </div>
-      <div class="fan"><img src="images/picker.jpg" width="820" height="1168" alt="ColorDesk Manager with a color wheel, teal gradient and HEX copy control"></div>
-    </section>
-    <section aria-label="Copy a sample HEX color" class="palette">
-      <button style="--c:#14B8A6">#14B8A6</button>
-      <button style="--c:#A7F3D0">#A7F3D0</button>
-      <button style="--c:#C4B5FD">#C4B5FD</button>
-      <button style="--c:#FFD2B4">#FFD2B4</button>
-      <button style="--c:#FF8A3D">#FF8A3D</button>
-      <button style="--c:#FFE79A">#FFE79A</button>
-    </section>
-    <section class="wrap" id="tour">
-      <h2>Explore the tools</h2>
-      <p>Press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>C</kbd> to open ColorDesk while you work.</p>
-      <div id="choices" role="group" aria-label="Choose a tool"></div>
-      <div class="demo" aria-live="polite">
-        <img id="screen" src="images/contrast-check.png" alt="Text on a card with a contrast ratio of 17.85 to 1" width="420" height="580">
-        <div>
-          <h3>Check text contrast</h3>
-          <p>Preview text on a card in the Sandbox. The contrast check covers that pair of colors.</p>
-          <ul><li>Check the 4.5:1 threshold for normal text.</li><li>Try Fix Contrast if the pair fails.</li><li>Save your theme or copy its CSS.</li></ul>
-          <a href="https://github.com/vignarajj/ColorDesk/blob/main/docs/GUIDE.md">Read the user guide ↗</a>
-        </div>
-      </div>
-    </section>
-    <section class="wrap" id="install">
-      <h2>Install ColorDesk Manager</h2>
-      <p>Free and open source. Use <a href="https://brew.sh/">Homebrew</a> or download the <a href="https://github.com/vignarajj/ColorDesk/releases/tag/v0.2.5">universal DMG and checksums</a>.</p>
-      <div class="terminal">
-        <div><strong>Terminal</strong><button id="copy">Copy commands</button></div>
-        <pre><code>brew tap vignarajj/colordesk https://github.com/vignarajj/ColorDesk
-brew trust --cask vignarajj/colordesk/colordesk-manager
-brew install --cask vignarajj/colordesk/colordesk-manager</code></pre>
-      </div>
-      <p>Review the <a href="https://github.com/vignarajj/ColorDesk/blob/main/Casks/colordesk-manager.rb">cask</a> before granting trust. Skip the second line if your Homebrew version lacks <code>brew trust</code>.</p>
-      <p id="notice"><strong>First launch.</strong> This build is unsigned and unnotarized. macOS may block it. Verify the download and review <a href="https://support.apple.com/en-us/102445">Apple’s guidance</a>. Stop if macOS reports damage or malware.</p>
-      <details><summary>Where do I find the app?</summary><p>Open ColorDesk Manager from Applications. Click its menu bar icon to show the panel. There’s no Dock icon. Right-click the menu bar icon to quit.</p></details>
-      <details><summary>Do I need Ollama or an internet connection?</summary><p>Picking colors, saving swatches, building gradients, checking contrast and exporting work offline. Ollama is optional. Pasted CSS with at least two distinct colors can use built-in rules.</p></details>
-      <details><summary>What stays on my Mac?</summary><p>Swatches, themes, templates and settings live in a local SQLite database. ColorDesk checks your configured Ollama host at startup and when reconnecting. Extraction can send input and page text to that host. URL extraction contacts the site. Optional web search sends the brand or URL to DuckDuckGo.</p></details>
-    </section>
-  </main>
-  <footer class="wrap"><a class="brand" href="#"><img src="mark.svg" alt="">ColorDesk Manager</a><a href="https://github.com/vignarajj/ColorDesk/blob/main/LICENSE">MIT license</a><a href="https://github.com/vignarajj/ColorDesk/issues">Report an issue ↗</a></footer>
-  <output role="status"></output>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ColorDesk — Palette studio for designers & developers</title>
+    <meta
+      name="description"
+      content="Extract a palette from a screenshot, preview accessible themes and export Figma variables, CSS, Flutter and more. Free, local and private."
+    />
+    <link rel="canonical" href="https://vignaraj.dev/ColorDesk/" />
+    <meta name="theme-color" content="#faf9f6" />
+    <link rel="icon" href="./mark.svg" />
+    <link rel="manifest" href="./app.webmanifest" />
+    <script type="module" crossorigin src="./studio/index-DoCpAtZD.js"></script>
+    <link rel="stylesheet" crossorigin href="./studio/index-BF8ZfrFl.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
 </html>
