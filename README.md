@@ -1,10 +1,25 @@
 # ColorDesk
 
-[Open the web studio](https://vignaraj.dev/ColorDesk/) · [Mac app](https://vignaraj.dev/ColorDesk/mac.html)
+Turn a screenshot into a palette, check how it reads on a real interface and use the same colours in Figma and code.
 
-Drop a screenshot, edit a palette, preview themes, check contrast and export code or Figma DTCG JSON. The studio keeps images in memory and saved palettes in this browser. Shared links contain color names and values. Figma import supports 2–12 opaque sRGB colors without aliases.
+**[Open the web studio](https://vignaraj.dev/ColorDesk/)** · [Get the Mac app](https://vignaraj.dev/ColorDesk/mac.html) · [Product Hunt](https://www.producthunt.com/products/colordesk-manager) · [MIT licence](LICENSE)
 
-After installing dependencies, run `node web/build.mjs` to build the web studio into `docs/`. Serve that directory over localhost to test offline caching. Publish the generated index, worker and matching assets together.
+[![ColorDesk web studio with five sunset colours, a live card preview and CSS variables](docs/images/web-studio.png)](https://vignaraj.dev/ColorDesk/)
+
+## Try the web studio
+
+1. **Start with an image.** Drop or paste a screenshot, or choose **From image**. Click the image to sample extra pixels, then select **Use colors**. You can also import CSS variables, hex colours or DTCG JSON.
+2. **Refine the palette.** Lock colours you want to keep before shuffling. Try a harmony or build a linear, radial or conic gradient.
+3. **Check the result.** Switch between a card, form and dashboard. Preview light and dark themes, then use **Contrast** to check a text and background pair against WCAG AA.
+4. **Take it into your project.** Copy CSS, Tailwind v4, Flutter, SwiftUI or Jetpack Compose code. Use **Export** for a PNG palette sheet or Figma JSON.
+
+| Preview a dark theme and export Figma tokens | Check text contrast on a dashboard palette |
+| --- | --- |
+| [![Dark card preview and DTCG colour values](docs/images/web-figma.png)](docs/images/web-figma.png) | [![Dashboard and WCAG AA contrast results](docs/images/web-contrast.png)](docs/images/web-contrast.png) |
+
+**Figma workflow.** Export the palette, light theme or dark theme as a DTCG JSON file. Import the file into Figma Variables. The studio accepts 2–12 opaque sRGB colours without aliases. This is a file exchange. Changes do not sync automatically.
+
+**Privacy and storage.** The web studio processes images on your device. Saved palettes stay in the current browser and clearing site data removes them. Share links include colour names and values, so anyone with the link can read them. After the first successful load and cache setup, you can reopen the studio offline.
 
 ## ColorDesk Manager for macOS
 
@@ -12,7 +27,7 @@ Pick a color anywhere on your Mac, preview it on buttons and cards, then copy th
 
 **[v0.2.5](https://github.com/vignarajj/ColorDesk/releases/tag/v0.2.5)** · macOS 13+ · Apple silicon and Intel · [MIT license](LICENSE)
 
-[Website](https://vignaraj.dev/ColorDesk/) · [Install](#installation) · [Screenshots](#screenshots) · [Try it](#try-it-in-two-minutes) · [Privacy](#privacy) · [Developer setup](#development-and-tests) · [User guide](docs/GUIDE.md)
+[Mac website](https://vignaraj.dev/ColorDesk/mac.html) · [Install](#installation) · [Screenshots](#screenshots) · [Try it](#try-it-in-two-minutes) · [Privacy](#privacy) · [Developer setup](#development-and-tests) · [User guide](docs/GUIDE.md)
 
 | Pick a color and build a gradient | Preview the palette in dark mode |
 | --- | --- |
@@ -150,6 +165,12 @@ See the [guide](docs/GUIDE.md) for fetch restrictions, keyboard controls, backup
 ColorDesk uses the native macOS color sampler and registers a global shortcut. The app does not request Screen Recording, Accessibility or Input Monitoring. Copy actions write to the clipboard. PNG export writes to Downloads.
 
 ## Development and tests
+
+### Web studio
+
+After installing dependencies, run `node web/build.mjs` from the repository root. Serve `docs/` on localhost to test the production build and offline caching. Publish the generated index, service worker and matching assets together. The web source lives in `web/` and shares colour calculations and exporters with `src/lib/`.
+
+### Mac application
 
 The release script generates the [published Homebrew cask](Casks/colordesk-manager.rb) from the [cask template](scripts/colordesk-manager.rb.in) and the packaged DMG checksum.
 
