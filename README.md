@@ -17,6 +17,14 @@ Turn a screenshot into a palette, check how it reads on a real interface and use
 | --- | --- |
 | [![Dark card preview and DTCG colour values](docs/images/web-figma.png)](docs/images/web-figma.png) | [![Dashboard and WCAG AA contrast results](docs/images/web-contrast.png)](docs/images/web-contrast.png) |
 
+### Name and mix colours
+
+Swatches get descriptive names automatically. Open a swatch to rename it, or clear the name to restore automatic naming. Custom names stay attached when you edit a colour.
+
+In **Mix & gradient**, choose two swatches and move **Center mix** to adjust their proportions. Try sRGB for a direct channel blend or OKLab for a perceptual blend. Click the result to copy its hex value, or **Add mix** to put it in the palette. Switch to **Full palette** to use every swatch. **Copy CSS** copies the linear, radial or conic gradient shown in the preview.
+
+[![A two-colour blend with a named midpoint and CSS gradient controls](docs/images/web-mixer.png)](docs/images/web-mixer.png)
+
 **Figma workflow.** Export the palette, light theme or dark theme as a DTCG JSON file. Import the file into Figma Variables. The studio accepts 2–12 opaque sRGB colours without aliases. This is a file exchange. Changes do not sync automatically.
 
 **Privacy and storage.** The web studio processes images on your device. Saved palettes stay in the current browser and clearing site data removes them. Share links include colour names and values, so anyone with the link can read them. After the first successful load and cache setup, you can reopen the studio offline.

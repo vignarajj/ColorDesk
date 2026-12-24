@@ -38,6 +38,8 @@ import {
 } from "../src/lib/contrast";
 import { hexToOklch } from "../src/lib/oklch";
 import { scheme, dominant, theme, output, decode, valid, rgb } from "./engine";
+import Mixer from "./Mixer";
+import { named, colorName } from "./mixing";
 import "./style.css";
 const presets = [
   "FFDB99 FF986E EF6262 804D79 322D52",
@@ -46,8 +48,7 @@ const presets = [
   "E6EDBB C2D878 679E67 256755 163839",
   "FCE6BB E6AD6B B96644 76413B 392C30",
 ];
-const make = (colors) =>
-  colors.map((hex, i) => ({ hex, name: "Color " + (i + 1) }));
+const make = (colors) => colors.map((hex) => named({ hex }));
 const preset = (i) => make(presets[i].split(" ").map((x) => "#" + x));
 const good = (t) =>
   Array.isArray(t) &&
@@ -61,7 +62,12 @@ function initial() {
     const hash = location.hash.slice(1);
     if (hash) {
       const t = JSON.parse(decodeURIComponent(hash));
-      if (good(t)) return t.map(({ hex, name }) => ({ hex, name }));
+      if (good(t))
+        return t.map(({ hex, name, auto }) => ({
+          hex,
+          name,
+          auto: typeof auto === "boolean" ? auto : undefined,
+        }));
     }
     const t = JSON.parse(localStorage.getItem("cd-current"));
     if (good(t)) return t;
@@ -181,7 +187,7 @@ function Landscape({ colors }) {
   );
 }
 function App() {
-  const [tokens, set] = useState(initial),
+  const [tokens, set] = useState(() => initial().map(named)),
     [past, P] = useState([]),
     [next, N] = useState([]),
     [dialog, D] = useState(""),
@@ -195,8 +201,6 @@ function App() {
     [input, U] = useState(""),
     [title, H] = useState(""),
     [mode, M] = useState("Analogous"),
-    [angle, G] = useState(110),
-    [kind, K] = useState("linear"),
     [fg, Q] = useState(4),
     [bg, R] = useState(0),
     [mobile, V] = useState(false),
@@ -223,16 +227,6 @@ function App() {
       Math.min(bg, colors.length - 1),
     ],
     ratio = contrastRatio(...pair.map((i) => colors[i]));
-  const gradient =
-    kind +
-    "-gradient(" +
-    (kind === "linear"
-      ? angle + "deg, "
-      : kind === "conic"
-        ? "from " + angle + "deg, "
-        : "circle, ") +
-    colors.join(", ") +
-    ")";
   const selected =
     source === "Palette"
       ? tokens
@@ -250,7 +244,7 @@ function App() {
       return say("Choose 2–12 colors with names up to 64 characters.");
     P((p) => [...p.slice(-39), tokens]);
     N([]);
-    set(t);
+    set(t.map(named));
     Y(false);
   }
   function patch(i, obj) {
@@ -339,7 +333,7 @@ function App() {
   function editor(i) {
     I(i);
     U(colors[i]);
-    H(tokens[i].name);
+    H(tokens[i].auto ? "" : tokens[i].name);
     D("Edit color");
   }
   function save() {
@@ -357,7 +351,13 @@ function App() {
     try {
       const t = decode(text);
       if (!good(t)) return say("Import 2–12 colors with short names.");
-      change(t);
+      change(
+        t.map((token) =>
+          /^color-\d+$/.test(token.name) && !/[{:]/.test(text)
+            ? named({ hex: token.hex })
+            : { ...token, auto: false },
+        ),
+      );
       D("");
     } catch (e) {
       say(e instanceof SyntaxError ? "Invalid JSON" : e.message);
@@ -473,7 +473,7 @@ function App() {
                 {hex}
                 <Copy />
               </button>
-              <span>{name}</span>
+              <span title={name}>{name}</span>
             </div>
           ))}
         </section>
@@ -485,7 +485,7 @@ function App() {
                 change([
                   ...tokens,
                   {
-                    name: "Color " + (tokens.length + 1),
+                    auto: true,
                     hex: scheme(colors.at(-1), "Analogous", 3)[2],
                   },
                 ])
@@ -521,7 +521,11 @@ function App() {
                     "#" +
                     encodeURIComponent(
                       JSON.stringify(
-                        tokens.map(({ hex, name }) => ({ hex, name })),
+                        tokens.map(({ hex, name, auto }) => ({
+                          hex,
+                          name,
+                          auto,
+                        })),
                       ),
                     ),
                   "Palette link copied",
@@ -642,7 +646,7 @@ function App() {
               {[
                 ["Code", Code2],
                 ["Contrast", Contrast],
-                ["Gradient", Blend],
+                ["Mix & gradient", Blend],
               ].map(([name, Icon]) => (
                 <button
                   key={name}
@@ -767,38 +771,17 @@ function App() {
                   </button>
                 )}
               </>
-            ) : (
-              <>
-                <div className="row formats">
-                  <select
-                    aria-label="Gradient type"
-                    value={kind}
-                    onChange={(e) => K(e.target.value)}
-                  >
-                    {["linear", "radial", "conic"].map((x) => (
-                      <option key={x}>{x}</option>
-                    ))}
-                  </select>
-                  {kind !== "radial" && (
-                    <label>
-                      {angle}°{" "}
-                      <input
-                        aria-label="Angle"
-                        type="range"
-                        max="360"
-                        value={angle}
-                        onChange={(e) => G(+e.target.value)}
-                      />
-                    </label>
-                  )}
-                </div>
-                <div className="sample" style={{ background: gradient }} />
-                <button onClick={() => copy("background: " + gradient + ";")}>
-                  <Copy />
-                  Copy CSS gradient
-                </button>
-              </>
-            )}
+            ) : null}
+            <div hidden={tab !== "Mix & gradient"}>
+              <Mixer
+                tokens={tokens}
+                copy={copy}
+                add={(hex) => {
+                  change([...tokens, named({ hex })]);
+                  say(colorName(hex) + " added to palette");
+                }}
+              />
+            </div>
           </section>
         </div>
         <footer className="row">
@@ -827,11 +810,15 @@ function App() {
             <label>
               Name
               <input
+                placeholder={colorName(display)}
                 value={title}
                 maxLength={64}
                 onChange={(e) => H(e.target.value)}
               />
             </label>
+            <button className="use-name" onClick={() => H("")}>
+              Auto name · {colorName(display)}
+            </button>
             <label>
               Hex
               <input value={input} onChange={(e) => U(e.target.value)} />
@@ -887,7 +874,8 @@ function App() {
                 disabled={!validInput}
                 onClick={() => {
                   patch(idx, {
-                    name: title.trim() || "Color " + (idx + 1),
+                    name: title.trim(),
+                    auto: !title.trim(),
                     hex: "#" + input.replace("#", "").toUpperCase(),
                   });
                   D("");

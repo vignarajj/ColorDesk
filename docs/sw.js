@@ -1,4 +1,4 @@
-const assets=["./studio/index-BF8ZfrFl.css","./studio/index-DoCpAtZD.js"];
+const assets=["./studio/index-B22sEL2s.js","./studio/index-kQDIEyAs.css"];
 const prefix = "colordesk-studio-";
 const version = prefix + assets.join("-");
 const urls = [
